@@ -1,0 +1,50 @@
+{
+  "id": "SE-001",
+  "version": 1,
+  "title": "Skyline Luge Adventure",
+  "description": "Ready for a thrilling ride? Take control of your own Luge and race down winding tracks while enjoying an unforgettable adventure on Sentosa.",
+  "district": "Sentosa",
+  "area": "Core",
+  "theme": "Fun & Entertainment",
+  "tags": [
+    "Speed",
+    "Adventure",
+    "Fun"
+  ],
+  "status": "Pending Verification",
+  "type": "experience",
+  "mode": "Discover",
+  "location": {
+    "name": "Skyline Luge Singapore",
+    "address": "Imbiah Lookout, Sentosa",
+    "postalCode": "UNKNOWN",
+    "coordinates": "UNKNOWN"
+  },
+  "hours": "UNKNOWN",
+  "durationMin": "UNKNOWN",
+  "cost": {
+    "category": "Paid",
+    "status": "PENDING_VERIFICATION",
+    "amount": "UNKNOWN",
+    "currency": "SGD",
+    "eligibility": "UNKNOWN"
+  },
+  "image": "UNKNOWN",
+  "referenceNotes": [
+    "文档新库列3 Luge + 3 Skyride S$33起，旧费用段写2次S$28；套餐价格、税费和交通均待确认。"
+  ],
+  "xp": 15,
+  "completion": "self_confirm",
+  "verification": {
+    "status": "Pending Verification",
+    "verifiedDate": "UNKNOWN",
+    "sourceUrls": [],
+    "gates": {
+      "locationAndAccess": false,
+      "fieldPlayable": false,
+      "rulesReviewed": false,
+      "costAndRights": false,
+      "independentPlaytest": false
+    }
+  }
+}

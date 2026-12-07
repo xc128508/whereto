@@ -1,0 +1,50 @@
+{
+  "id": "CT-001",
+  "version": 1,
+  "title": "Taste of Old Hong Kong",
+  "description": "Take a bite of nostalgia. Discover traditional Hong Kong pastries and enjoy the comforting taste of freshly baked local favourites.",
+  "district": "Chinatown",
+  "area": "Core",
+  "theme": "Food & Taste",
+  "tags": [
+    "Bakery",
+    "Sweet Treats",
+    "Nostalgia"
+  ],
+  "status": "Pending Verification",
+  "type": "experience",
+  "mode": "Discover",
+  "location": {
+    "name": "Leung Sang Hong Kong Pastries",
+    "address": "48 Smith Street",
+    "postalCode": "UNKNOWN",
+    "coordinates": "UNKNOWN"
+  },
+  "hours": "UNKNOWN",
+  "durationMin": "UNKNOWN",
+  "cost": {
+    "category": "Paid",
+    "status": "PENDING_VERIFICATION",
+    "amount": "UNKNOWN",
+    "currency": "SGD",
+    "eligibility": "UNKNOWN"
+  },
+  "image": "UNKNOWN",
+  "referenceNotes": [
+    "文档候选价蛋挞/菠萝包S$2.50及营业时间均未重新核验；不要求指定商品或最低消费。"
+  ],
+  "xp": 15,
+  "completion": "self_confirm",
+  "verification": {
+    "status": "Pending Verification",
+    "verifiedDate": "UNKNOWN",
+    "sourceUrls": [],
+    "gates": {
+      "locationAndAccess": false,
+      "fieldPlayable": false,
+      "rulesReviewed": false,
+      "costAndRights": false,
+      "independentPlaytest": false
+    }
+  }
+}

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "LI-001",
+    "title": "Henna Art Moment",
+    "district": "Little India",
+    "type": "experience",
+    "status": "Pending Verification"
+  },
+  {
+    "id": "LI-002",
+    "title": "A Taste of South India",
+    "district": "Little India",
+    "type": "experience",
+    "status": "Pending Verification"
+  },
+  {
+    "id": "LI-003",
+    "title": "Colours of India",
+    "district": "Little India",
+    "type": "experience",
+    "status": "Pending Verification"
+  },
+  {
+    "id": "CT-001",
+    "title": "Taste of Old Hong Kong",
+    "district": "Chinatown",
+    "type": "experience",
+    "status": "Pending Verification"
+  },
+  {
+    "id": "CT-002",
+    "title": "A Moment of Chinese Tea",
+    "district": "Chinatown",
+    "type": "experience",
+    "status": "Pending Verification"
+  },
+  {
+    "id": "CT-003",
+    "title": "Back to 1950s Chinatown",
+    "district": "Chinatown",
+    "type": "experience",
+    "status": "Pending Verification"
+  },
+  {
+    "id": "KG-001",
+    "title": "Create Your Signature Scent",
+    "district": "Kampong Glam",
+    "type": "experience",
+    "status": "Pending Verification"
+  },
+  {
+    "id": "KG-002",
+    "title": "Discover the World of Attar",
+    "district": "Kampong Glam",
+    "type": "experience",
+    "status": "Pending Verification"
+  },
+  {
+    "id": "KG-003",
+    "title": "A World of Fabrics",
+    "district": "Kampong Glam",
+    "type": "experience",
+    "status": "Pending Verification"
+  },
+  {
+    "id": "SE-001",
+    "title": "Skyline Luge Adventure",
+    "district": "Sentosa",
+    "type": "experience",
+    "status": "Pending Verification"
+  },
+  {
+    "id": "SE-002",
+    "title": "Chasing the Lights",
+    "district": "Sentosa",
+    "type": "experience",
+    "status": "Pending Verification"
+  },
+  {
+    "id": "SE-003",
+    "title": "A Walk Above the Trees",
+    "district": "Sentosa",
+    "type": "experience",
+    "status": "Pending Verification"
+  },
+  {
+    "id": "CD-001",
+    "title": "Art Meets History",
+    "district": "Civic District",
+    "type": "experience",
+    "status": "Pending Verification"
+  },
+  {
+    "id": "CD-002",
+    "title": "A Journey Through Asian Civilisations",
+    "district": "Civic District",
+    "type": "experience",
+    "status": "Pending Verification"
+  },
+  {
+    "id": "CD-003",
+    "title": "A Riverside Escape",
+    "district": "Civic District",
+    "type": "experience",
+    "status": "Pending Verification"
+  },
+  {
+    "id": "LI-004",
+    "title": "The Hidden Mural Hunt",
+    "district": "Little India",
+    "type": "quest",
+    "status": "Pending Verification"
+  },
+  {
+    "id": "CT-004",
+    "title": "Stories of the Old Harbour",
+    "district": "Chinatown",
+    "type": "quest",
+    "status": "Pending Verification"
+  },
+  {
+    "id": "KG-004",
+    "title": "The Golden Dome Mystery",
+    "district": "Kampong Glam",
+    "type": "quest",
+    "status": "Pending Verification"
+  },
+  {
+    "id": "SE-004",
+    "title": "The Lost Coastal Fortress",
+    "district": "Sentosa",
+    "type": "quest",
+    "status": "Pending Verification"
+  },
+  {
+    "id": "CD-004",
+    "title": "The Mystery of 18 Columns",
+    "district": "Civic District",
+    "type": "quest",
+    "status": "Pending Verification"
+  }
+]

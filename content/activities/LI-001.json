@@ -1,0 +1,50 @@
+{
+  "id": "LI-001",
+  "version": 1,
+  "title": "Henna Art Moment",
+  "description": "Add a little colour to your journey. Discover the beauty of traditional Indian henna art and create a design that's uniquely yours.",
+  "district": "Little India",
+  "area": "Core",
+  "theme": "Culture & Heritage",
+  "tags": [
+    "Beauty",
+    "Traditional Art",
+    "Self-care"
+  ],
+  "status": "Pending Verification",
+  "type": "experience",
+  "mode": "Discover",
+  "location": {
+    "name": "Selvi's Beauty Salon",
+    "address": "Little India Arcade, 48 Serangoon Road",
+    "postalCode": "UNKNOWN",
+    "coordinates": "UNKNOWN"
+  },
+  "hours": "UNKNOWN",
+  "durationMin": "UNKNOWN",
+  "cost": {
+    "category": "Paid",
+    "status": "PENDING_VERIFICATION",
+    "amount": "UNKNOWN",
+    "currency": "SGD",
+    "eligibility": "UNKNOWN"
+  },
+  "image": "UNKNOWN",
+  "referenceNotes": [
+    "文档提及海娜服务和营业时间；商家经营、价格、项目需核验。"
+  ],
+  "xp": 15,
+  "completion": "self_confirm",
+  "verification": {
+    "status": "Pending Verification",
+    "verifiedDate": "UNKNOWN",
+    "sourceUrls": [],
+    "gates": {
+      "locationAndAccess": false,
+      "fieldPlayable": false,
+      "rulesReviewed": false,
+      "costAndRights": false,
+      "independentPlaytest": false
+    }
+  }
+}

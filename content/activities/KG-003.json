@@ -1,0 +1,50 @@
+{
+  "id": "KG-003",
+  "version": 1,
+  "title": "A World of Fabrics",
+  "description": "Unleash your creativity and discover the beauty of traditional Batik. Create your own colourful masterpiece through an authentic hands-on experience.",
+  "district": "Kampong Glam",
+  "area": "Extended",
+  "theme": "Art & Discovery",
+  "tags": [
+    "Batik",
+    "Handmade",
+    "Creative"
+  ],
+  "status": "Pending Verification",
+  "type": "experience",
+  "mode": "Discover",
+  "location": {
+    "name": "OZEL Batik Workshop",
+    "address": "390 Victoria Street, Golden Landmark Shopping Centre #03-20",
+    "postalCode": "UNKNOWN",
+    "coordinates": "UNKNOWN"
+  },
+  "hours": "UNKNOWN",
+  "durationMin": "UNKNOWN",
+  "cost": {
+    "category": "Paid",
+    "status": "PENDING_VERIFICATION",
+    "amount": "UNKNOWN",
+    "currency": "SGD",
+    "eligibility": "UNKNOWN"
+  },
+  "image": "UNKNOWN",
+  "referenceNotes": [
+    "文档写需预约，S$55/person及团体参考价；场次、价格、经营和访问条件均待确认。"
+  ],
+  "xp": 15,
+  "completion": "self_confirm",
+  "verification": {
+    "status": "Pending Verification",
+    "verifiedDate": "UNKNOWN",
+    "sourceUrls": [],
+    "gates": {
+      "locationAndAccess": false,
+      "fieldPlayable": false,
+      "rulesReviewed": false,
+      "costAndRights": false,
+      "independentPlaytest": false
+    }
+  }
+}

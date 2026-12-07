@@ -1,0 +1,50 @@
+{
+  "id": "ZZ-000",
+  "version": 1,
+  "title": "Replace with a verified English title",
+  "description": "Replace with English activity copy.",
+  "district": "Little India",
+  "area": "Core",
+  "theme": "Culture & Heritage",
+  "tags": [
+    "Beauty",
+    "Traditional Art",
+    "Self-care"
+  ],
+  "status": "Pending Verification",
+  "type": "experience",
+  "mode": "Discover",
+  "location": {
+    "name": "UNKNOWN",
+    "address": "UNKNOWN",
+    "postalCode": "UNKNOWN",
+    "coordinates": "UNKNOWN"
+  },
+  "hours": "UNKNOWN",
+  "durationMin": "UNKNOWN",
+  "cost": {
+    "category": "Unknown",
+    "status": "PENDING_VERIFICATION",
+    "amount": "UNKNOWN",
+    "currency": "SGD",
+    "eligibility": "UNKNOWN"
+  },
+  "image": "UNKNOWN",
+  "referenceNotes": [
+    "填写指导见 docs/content/README.md；此模板不可直接发布。"
+  ],
+  "xp": 15,
+  "completion": "self_confirm",
+  "verification": {
+    "status": "Pending Verification",
+    "verifiedDate": "UNKNOWN",
+    "sourceUrls": [],
+    "gates": {
+      "locationAndAccess": false,
+      "fieldPlayable": false,
+      "rulesReviewed": false,
+      "costAndRights": false,
+      "independentPlaytest": false
+    }
+  }
+}

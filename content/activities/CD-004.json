@@ -1,0 +1,74 @@
+{
+  "id": "CD-004",
+  "version": 1,
+  "title": "The Mystery of 18 Columns",
+  "description": "Every building has its secrets. Take a closer look at the grand facade of City Hall and uncover the mystery hidden in its iconic columns.",
+  "district": "Civic District",
+  "area": "Core",
+  "theme": "Art & Discovery",
+  "tags": [
+    "Architecture",
+    "Observation",
+    "Puzzle"
+  ],
+  "status": "Pending Verification",
+  "type": "quest",
+  "mode": "Explore",
+  "location": {
+    "name": "National Gallery Singapore · City Hall facade",
+    "address": "1 St Andrew's Road · Padang-facing facade",
+    "postalCode": "UNKNOWN",
+    "coordinates": "UNKNOWN"
+  },
+  "hours": "UNKNOWN",
+  "durationMin": "UNKNOWN",
+  "cost": {
+    "category": "Free",
+    "status": "PENDING_VERIFICATION",
+    "amount": "UNKNOWN",
+    "currency": "SGD",
+    "eligibility": "UNKNOWN"
+  },
+  "image": "UNKNOWN",
+  "referenceNotes": [
+    "文档候选答案18；公共外部观察点、无需门票条件与答案均需核验，不等于到场证明。"
+  ],
+  "xp": 30,
+  "completion": "rule_answer",
+  "verification": {
+    "status": "Pending Verification",
+    "verifiedDate": "UNKNOWN",
+    "sourceUrls": [],
+    "gates": {
+      "locationAndAccess": false,
+      "fieldPlayable": false,
+      "rulesReviewed": false,
+      "costAndRights": false,
+      "independentPlaytest": false
+    }
+  },
+  "quest": {
+    "kind": "multiple_choice",
+    "question": "How many Corinthian columns are there on the front facade of the former City Hall?",
+    "options": [
+      {
+        "id": "A",
+        "text": "16"
+      },
+      {
+        "id": "B",
+        "text": "17"
+      },
+      {
+        "id": "C",
+        "text": "18"
+      }
+    ],
+    "correctOptionId": "C",
+    "hints": [
+      "Find the City Hall facade facing the Padang.",
+      "Look at the tall columns arranged across the front.",
+      "The proposed answer is 18."
+    ]
+  }
+}

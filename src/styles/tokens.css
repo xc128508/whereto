@@ -1,0 +1,18 @@
+/* 撰写指导：与美术Figma变量一一对应，修改写清影响；值为初始建议。 */
+:root {
+  --color-purple: #76516f;
+  --color-gold: #b18a48;
+  --color-parchment: #f2e4c3;
+  --color-ink: #39291d;
+  --color-forest: #4d5b3d;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --font-title: Georgia, 'Times New Roman', serif;
+  --font-body: system-ui, sans-serif;
+  --tap-target-min: 44px;
+}
+/* 正文默认至少16px；金色适合作装饰，不代表它在羊皮纸上的对比度合格。 */

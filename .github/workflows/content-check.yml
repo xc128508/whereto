@@ -1,0 +1,12 @@
+name: Content checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate structured drafts
+        run: python3 scripts/validate_content.py
+# 撰写指导：前端初始化后增加锁文件安装、类型、构建与行为检查，不把未核验当正式发布。
