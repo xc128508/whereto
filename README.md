@@ -2,7 +2,7 @@
 
 本仓库把 2026-12-07 提供的《美术设计规范与前端开发对接方案》和修订后的《V0 内容企划》转成四人可协作的目录、规范、数据样例与填写模板。内部指导中文，面向用户的文案英文。
 
-**当前是协作起点，不是完成的产品代码。** 已包含 20 条候选索引、最新五条脚本的结构化草稿、TypeScript 类型、视觉变量、内容检查脚本。React 页面、MapLibre 地图、Dexie 存储尚待开发；没有虚构实地核验结果。此前绿色网站 demo 不作为新版规则的实现基线。
+**本分支已实现可运行的 RPG 风格 React demo。** 运行与实现边界见 [DEMO_GUIDE](DEMO_GUIDE.md)。保留20条候选索引，以最新五条草稿演示发现、Quest、奖励、收藏与手账，Dexie本地保存；首页及Atlas接入MapLibre地理底图和明确标注的近似活动点。所有现场信息仍待核验。
 
 ## 从哪里开始
 
@@ -44,6 +44,6 @@ AI 推荐比例、重复奖励、收藏移除等尚有文档冲突，见决策�
 python3 scripts/validate_content.py
 ```
 
-前端初始化步骤见 `docs/engineering/setup.md`。当前未生成 package.json，不要把尚未初始化的项目描述为可运行 React 应用。不要直接执行其他目录的旧 demo 脚本替代开发。
+本分支已有package.json与锁文件：`npm ci`、`npm run dev`；`npm run build`同时做类型检查，`npm test`验证规则。详见DEMO_GUIDE。不要用其他目录的旧demo规则覆盖新版。
 
 所有候选保持 `Pending Verification`。样例中的店名、地址、脚本来自提供文档，未在本仓库创建时复核；无价格、时间、坐标时填 UNKNOWN，禁止默认为 Free。私有仓库不等于素材已获得使用许可。
