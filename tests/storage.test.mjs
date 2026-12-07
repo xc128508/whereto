@@ -1,0 +1,22 @@
+import 'fake-indexeddb/auto';
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {db,completeDemo,startProgress,resetDemo} from '../src/storage/demo-db.ts';
+test('concurrent completions grant one reward and one journal record; resume retains answer',async()=>{
+ await resetDemo();
+ await startProgress('CD-004');
+ await db.progress.update('CD-004',{answer:'C',hints:2,status:'paused'});
+ assert.equal((await startProgress('LI-001')).blocked,'CD-004');
+ await startProgress('CD-004');
+ assert.equal((await db.progress.get('CD-004')).answer,'C');
+ const results=await Promise.all([completeDemo('CD-004','quest',1),completeDemo('CD-004','quest',1)]);
+ assert.equal(results.filter(Boolean).length,1);
+ assert.equal(await db.rewards.count(),1);
+ assert.equal((await db.completions.get('CD-004')).xp,30);
+ assert.equal(await db.journal.count(),1);
+ assert.equal(await db.progress.count(),0);
+ await db.journal.update('CD-004',{note:'Keep this memory'});
+ assert.equal(await completeDemo('CD-004','quest',1),false);
+ assert.equal((await db.journal.get('CD-004')).note,'Keep this memory');
+ await db.delete();
+});
