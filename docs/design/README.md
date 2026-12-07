@@ -1,6 +1,6 @@
 # 美术交付指导
 
-主分支 feat/art-design。先交一个桌面1440×900和手机390×844的活动详情页，再做公共组件。Figma 按 Design System、Components、Assets、Desktop、Mobile、Prototype 分页，提供可查看设计信息的链接，不填写个人账号密码。
+主分支 feat/art-design。先交一个桌面1440×900和手机390×844的活动详情页，再做公共组件。Figma 按 Design System、Components、Assets、Desktop、Mobile、Prototype 分页，提供可查看设计信息的链接。
 
 ## 每个设计文件写什么
 
