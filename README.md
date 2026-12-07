@@ -46,4 +46,4 @@ python3 scripts/validate_content.py
 
 前端初始化步骤见 `docs/engineering/setup.md`。当前未生成 package.json，不要把尚未初始化的项目描述为可运行 React 应用。不要直接执行其他目录的旧 demo 脚本替代开发。
 
-所有候选保持 `Pending Verification`。样例中的店名、地址、脚本来自提供文档，未在本仓库创建时复核；无价格、时间、坐标时填 UNKNOWN，禁止默认为 Free。私有仓库不等于素材已获得使用许可。
+所有候选保持 `Pending Verification`。样例中的店名、地址、脚本来自提供文档，未在本仓库创建时复核；
