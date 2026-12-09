@@ -1,0 +1,177 @@
+{
+  "districts": [
+    {
+      "id": "chinatown",
+      "name": "Chinatown",
+      "icon": "lantern",
+      "color": "#af6246",
+      "x": 24,
+      "y": 55,
+      "image": "chinatown.jpg",
+      "tagline": "Lanterns & old streets",
+      "description": "Lantern-lit lanes, traditional pastries, and the stories that linger behind old shophouse doors."
+    },
+    {
+      "id": "little-india",
+      "name": "Little India",
+      "icon": "flower",
+      "color": "#ad784b",
+      "x": 44,
+      "y": 38,
+      "image": "little-india.jpg",
+      "tagline": "Colour & spice",
+      "description": "Follow the scent of spices past painted shophouses, sari shops, and walls that tell their own stories."
+    },
+    {
+      "id": "kampong-glam",
+      "name": "Kampong Glam",
+      "icon": "moon",
+      "color": "#987f4b",
+      "x": 73,
+      "y": 37,
+      "image": "kampong-glam.jpg",
+      "tagline": "Gold domes & hidden lanes",
+      "description": "Find fragrant attars, boutique workshops, and small architectural details beneath the golden dome."
+    },
+    {
+      "id": "civic",
+      "name": "Civic District",
+      "icon": "columns",
+      "color": "#879573",
+      "x": 55,
+      "y": 64,
+      "image": "civic.jpg",
+      "tagline": "Art along the river",
+      "description": "Walk the river past historic bridges, a grand city hall, and collections of Southeast Asian art."
+    },
+    {
+      "id": "sentosa",
+      "name": "Sentosa",
+      "icon": "palm",
+      "color": "#638d7b",
+      "x": 83,
+      "y": 81,
+      "image": "sentosa.jpg",
+      "tagline": "An island interlude",
+      "description": "Slow down above the treetops, chase the lights after sunset, or race downhill on a luge."
+    }
+  ],
+  "themes": [
+    "Food & Taste",
+    "Culture & Heritage",
+    "Art & Discovery",
+    "Fun & Entertainment",
+    "Nature & Outdoors",
+    "Lifestyle & Leisure"
+  ],
+  "levels": [
+    [
+      0,
+      "Urban Rookie"
+    ],
+    [
+      50,
+      "Street Seeker"
+    ],
+    [
+      130,
+      "District Adventurer"
+    ],
+    [
+      250,
+      "Urban Pathfinder"
+    ],
+    [
+      400,
+      "City Vanguard"
+    ],
+    [
+      600,
+      "Singapore Trailblazer"
+    ]
+  ],
+  "outfits": [
+    [
+      "Trail linen",
+      1,
+      "#c89d5d"
+    ],
+    [
+      "Market jacket",
+      2,
+      "#b47557"
+    ],
+    [
+      "River scarf",
+      3,
+      "#78a7a5"
+    ],
+    [
+      "Botanic fieldwear",
+      4,
+      "#9cac79"
+    ],
+    [
+      "Lantern pin",
+      5,
+      "#dc8a67"
+    ],
+    [
+      "Atlas regalia",
+      6,
+      "#cdbb82"
+    ]
+  ],
+  "avatars": [
+    [
+      "The Wayfarer",
+      "wayfarer.jpg",
+      "#e0b16e"
+    ],
+    [
+      "The Archivist",
+      "archivist.jpg",
+      "#9ac6ad"
+    ],
+    [
+      "The Rambler",
+      "rambler.jpg",
+      "#d79781"
+    ]
+  ],
+  "assets": {
+    "archivist.jpg": "/assets/atlas/f6c0d718de0013960eeb.svg#archivist",
+    "chinatown.jpg": "/assets/atlas/da7404bdfd6a68bc4f42.svg",
+    "civic.jpg": "/assets/atlas/0b8b65249f6770ebc3e8.svg",
+    "kampong-glam.jpg": "/assets/atlas/1a1cae6b511e0cd1a1b7.svg",
+    "leisure.jpg": "/assets/atlas/95fd346d0c108611ff3a.svg",
+    "little-india.jpg": "/assets/atlas/a502fd09677a4cd8891f.svg",
+    "portrait.jpg": "/assets/atlas/4fba9a399f630e7e248b.jpg",
+    "rambler.jpg": "/assets/atlas/f6c0d718de0013960eeb.svg#rambler",
+    "sentosa.jpg": "/assets/atlas/d42037ad913f4cac0334.svg",
+    "singapore-atlas.jpg": "/assets/atlas/1dbcf152828a1d88d374.jpg",
+    "wayfarer.jpg": "/assets/atlas/f6c0d718de0013960eeb.svg#wayfarer",
+    "exploration-mode.png": "/assets/atlas/f97cd4814c313fd834b6.png",
+    "leisure-mode.png": "/assets/atlas/a841458a496cee1d032f.png",
+    "activity-li-001.jpg": "/assets/atlas/e646b67145b20a424bc4.svg",
+    "activity-li-002.jpg": "/assets/atlas/0d68bab3f0763a15d5c8.svg",
+    "activity-li-003.jpg": "/assets/atlas/543d3de5a78f76f31aa6.svg",
+    "activity-li-004.jpg": "/assets/atlas/9784a2290fb15e1984f1.svg",
+    "activity-ct-001.jpg": "/assets/atlas/a4305c8972433ce0b4b2.svg",
+    "activity-ct-002.jpg": "/assets/atlas/d2637c51b5a4e93f9eec.svg",
+    "activity-ct-003.jpg": "/assets/atlas/1fbe259e8856e8a2b582.svg",
+    "activity-ct-004.jpg": "/assets/atlas/fec0d8e1cd849f46127c.svg",
+    "activity-se-001.jpg": "/assets/atlas/1fd367759d07640addc0.svg",
+    "activity-se-002.jpg": "/assets/atlas/62ab14bb03c6b353c0fc.svg",
+    "activity-se-003.jpg": "/assets/atlas/5f6e1ee5380f1a31d99f.svg",
+    "activity-se-004.jpg": "/assets/atlas/32e84836db33ee45ebee.svg",
+    "activity-kg-001.jpg": "/assets/atlas/c4ad6acd760b777756a0.svg",
+    "activity-kg-002.jpg": "/assets/atlas/a8843b20991c1795e278.svg",
+    "activity-kg-003.jpg": "/assets/atlas/4e92718ad0a8de59b1e2.svg",
+    "activity-kg-004.jpg": "/assets/atlas/85d6a7c7ffc33c070979.svg",
+    "activity-cd-001.jpg": "/assets/atlas/67f59203c637f1189efc.svg",
+    "activity-cd-002.jpg": "/assets/atlas/ace15a1f63663d14ff34.svg",
+    "activity-cd-003.jpg": "/assets/atlas/91b922c4913749a0e3bd.svg",
+    "activity-cd-004.jpg": "/assets/atlas/274b2c79b2ae281644c1.svg"
+  }
+}

@@ -1,0 +1,12 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE IF NOT EXISTS activities(id TEXT PRIMARY KEY, version INTEGER NOT NULL, status TEXT NOT NULL, data TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS activity_versions(activity_id TEXT NOT NULL, version INTEGER NOT NULL, data TEXT NOT NULL, PRIMARY KEY(activity_id,version));
+CREATE TABLE IF NOT EXISTS guests(id TEXT PRIMARY KEY, token_hash TEXT UNIQUE NOT NULL, profile TEXT NOT NULL, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS active_sessions(guest_id TEXT PRIMARY KEY REFERENCES guests(id) ON DELETE CASCADE, id TEXT UNIQUE NOT NULL, activity_id TEXT NOT NULL REFERENCES activities(id), version INTEGER NOT NULL, status TEXT NOT NULL CHECK(status IN ('active','paused')), hints INTEGER NOT NULL DEFAULT 0, answer TEXT NOT NULL DEFAULT '', solved INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS journal_entries(id TEXT PRIMARY KEY, guest_id TEXT NOT NULL REFERENCES guests(id) ON DELETE CASCADE, activity_id TEXT NOT NULL, version INTEGER NOT NULL, sgt_date TEXT NOT NULL, date TEXT NOT NULL, snapshot TEXT NOT NULL, note TEXT NOT NULL DEFAULT '', activity_xp INTEGER NOT NULL, total_xp INTEGER NOT NULL, first_completion INTEGER NOT NULL, completion_method TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS journal_guest_activity ON journal_entries(guest_id,activity_id,sgt_date);
+CREATE TABLE IF NOT EXISTS reward_ledger(id TEXT PRIMARY KEY, guest_id TEXT NOT NULL REFERENCES guests(id) ON DELETE CASCADE, activity_id TEXT, kind TEXT NOT NULL, amount INTEGER NOT NULL, sgt_date TEXT NOT NULL, reference TEXT NOT NULL, UNIQUE(guest_id,kind,reference));
+CREATE INDEX IF NOT EXISTS rewards_day ON reward_ledger(guest_id,sgt_date,kind);
+CREATE TABLE IF NOT EXISTS badge_thresholds(id TEXT PRIMARY KEY, name TEXT NOT NULL, property TEXT NOT NULL, value TEXT NOT NULL, goal INTEGER NOT NULL, minimum INTEGER NOT NULL, reward INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS guest_badges(guest_id TEXT NOT NULL REFERENCES guests(id) ON DELETE CASCADE, badge_id TEXT NOT NULL, date TEXT NOT NULL, reward INTEGER NOT NULL, PRIMARY KEY(guest_id,badge_id));
+CREATE TABLE IF NOT EXISTS favorites(guest_id TEXT NOT NULL REFERENCES guests(id) ON DELETE CASCADE, activity_id TEXT NOT NULL REFERENCES activities(id), PRIMARY KEY(guest_id,activity_id));
