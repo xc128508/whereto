@@ -9,3 +9,10 @@ coverage/
 *.tsbuildinfo
 content/private/
 work/
+
+.openai/
+.data/
+*.sqlite*
+*.db
+*.db-shm
+*.db-wal

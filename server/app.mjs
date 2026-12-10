@@ -1,0 +1,42 @@
+import express from 'express';
+import {randomUUID} from 'node:crypto';
+import {join} from 'node:path';
+import {existsSync} from 'node:fs';
+import {districts,levels,outfits,publicActivity} from './catalog.mjs';
+import {Store,Problem} from './store.mjs';
+import {recommendations} from './recommend.mjs';
+const COOKIE='whereto_guest_session';
+export function createApp({store=new Store(process.env.DB_PATH||'.data/whereto.sqlite',{demo:process.env.DEMO_MODE!=='false'}),secure=process.env.COOKIE_SECURE==='true'||(process.env.NODE_ENV==='production'&&process.env.COOKIE_SECURE!=='false'),staticDir=join(process.cwd(),'dist')}={}){
+ const app=express();app.disable('x-powered-by');app.locals.store=store;
+ const limits=new Map();
+ app.use('/api',(req,res,next)=>{res.set({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Request-Id':randomUUID()});const key=req.ip+':'+(req.path==='/guests'?'create':'api');const now=Date.now();for(const [k,v] of limits)if(v.until<now)limits.delete(k);const slot=limits.get(key)||{n:0,until:now+60000};slot.n++;limits.set(key,slot);if(slot.n>(req.path==='/guests'?30:300))return res.status(429).json({error:'Please wait a moment before trying again.',code:'RATE_LIMITED'});if(!['GET','HEAD','OPTIONS'].includes(req.method)&&req.headers.origin){try{if(new URL(req.headers.origin).host!==req.headers.host)throw Error();}catch{return res.status(403).json({error:'Cross-site requests are not permitted.',code:'ORIGIN_MISMATCH'});}}next();});
+ app.use(express.json({limit:'16kb'}));
+ app.get('/api/health',(_req,res)=>res.json({ok:true,demo:store.demo}));
+ app.get('/api/districts',(_req,res)=>res.json({items:districts}));
+ app.get('/api/config',(_req,res)=>res.json({demo:store.demo,levels,outfits,version:'0.2.0'}));
+ app.get('/api/activities',(req,res)=>res.json({items:store.all().filter(a=>store.visible(a)&&(!req.query.mode||a.mode===req.query.mode)&&(!req.query.district||a.district===req.query.district)).map(publicActivity)}));
+ app.get('/api/activities/:id',(req,res)=>{const a=store.activity(req.params.id);if(!store.visible(a))throw new Problem(404,'Activity not available.');res.json(publicActivity(a));});
+ app.post('/api/discover',(req,res)=>res.json(recommendations(store,{...req.body,mode:'discover'})));
+ app.post('/api/recommend',(req,res)=>res.json(recommendations(store,req.body)));
+ app.get('/api/explore',(req,res)=>res.json(recommendations(store,{...req.query,mode:'explore'})));
+ app.post('/api/guests',(req,res)=>{const {token,id,...snapshot}=store.createGuest(req.body);res.cookie(COOKIE,token,{httpOnly:true,secure,sameSite:'lax',maxAge:365*86400000,path:'/'});res.status(201).json(snapshot);});
+ app.use('/api/guests/:guestId',(req,res,next)=>{const raw=req.headers.cookie?.split(';').map(s=>s.trim()).find(s=>s.startsWith(COOKIE+'='))?.slice(COOKIE.length+1);store.authenticate(req.params.guestId,raw);req.guestId=req.params.guestId;next();});
+ app.get('/api/guests/:guestId',(req,res)=>res.json(store.snapshot(req.params.guestId)));
+ app.patch('/api/guests/:guestId',(req,res)=>res.json(store.updateProfile(req.params.guestId,req.body)));
+ app.post('/api/guests/:guestId/reset',(req,res)=>{if(req.body.confirm!==true)throw new Problem(400,'Confirm the reset explicitly.');res.json(store.reset(req.params.guestId));});
+ app.post('/api/guests/:guestId/session/start',(req,res)=>{if(typeof req.body.activityId!=='string')throw new Problem(400,'An activity ID is required.');res.json(store.start(req.params.guestId,req.body.activityId));});
+ for(const action of ['pause','resume'])app.patch('/api/guests/:guestId/session/'+action,(req,res)=>res.json(store.change(req.params.guestId,action)));
+ app.delete('/api/guests/:guestId/session/abandon',(req,res)=>res.json(store.change(req.params.guestId,'abandon')));
+ app.patch('/api/guests/:guestId/session/hint',(req,res)=>res.json(store.hint(req.params.guestId)));
+ app.post('/api/guests/:guestId/session/answer',(req,res)=>res.json(store.answer(req.params.guestId,req.body.answer)));
+ app.post('/api/guests/:guestId/activities/:id/complete',(req,res)=>res.json(store.complete(req.params.guestId,req.params.id,req.body.runId)));
+ app.get('/api/guests/:guestId/journal',(req,res)=>res.json({items:store.entries(req.params.guestId)}));
+ app.patch('/api/guests/:guestId/journal/:entryId',(req,res)=>res.json(store.note(req.params.guestId,req.params.entryId,req.body.note)));
+ app.get('/api/guests/:guestId/favorites',(req,res)=>res.json({items:store.snapshot(req.params.guestId).favorites}));
+ app.post('/api/guests/:guestId/favorites',(req,res)=>res.json(store.favorite(req.params.guestId,req.body.activityId)));
+ app.delete('/api/guests/:guestId/favorites/:id',(req,res)=>res.json(store.favorite(req.params.guestId,req.params.id,true)));
+ app.use('/api',(_req,res)=>res.status(404).json({error:'API endpoint not found.',code:'NOT_FOUND'}));
+ if(existsSync(staticDir)){app.use(express.static(staticDir,{maxAge:'1h',index:false}));app.get('/{*path}',(_req,res)=>res.sendFile(join(staticDir,'index.html')));}
+ app.use((error,_req,res,_next)=>{const status=error.status||500;if(status>=500)console.error(error);res.status(status).json({error:status>=500?'Could not save your changes. Please try again.':error.message,code:error.code||'SERVER_ERROR'});});
+ return app;
+}

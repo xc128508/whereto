@@ -1,49 +1,66 @@
-# WhereTo 城市探索协作仓库
+# WhereTo — The Singapore Atlas
 
-本仓库把 2026-12-07 提供的《美术设计规范与前端开发对接方案》和修订后的《V0 内容企划》转成四人可协作的目录、规范、数据样例与填写模板。内部指导中文，面向用户的文案英文。
+移动端优先的新加坡城市探索游戏。当前分支实现 React + Vite 前端、Express 后端和 SQLite 持久化，视觉沿用用户提供的图标版 HTML。
 
-**当前是协作起点，不是完成的产品代码。** 已包含 20 条候选索引、最新五条脚本的结构化草稿、TypeScript 类型、视觉变量、内容检查脚本。React 页面、MapLibre 地图、Dexie 存储尚待开发；没有虚构实地核验结果。此前绿色网站 demo 不作为新版规则的实现基线。
+## 运行
 
-## 从哪里开始
-
-1. 阅读 [开始指南](START_HERE.md)，再切到自己的角色分支。
-2. 阅读本角色的 `docs/branches/` 指导、工作目录 README，复制 `templates/` 模板填写。
-3. 有冲突的业务规则先记录于 [决策清单](docs/product/decisions.md)，不要自行改成已确认。
-4. 完成一小项后提交 PR 到 `develop`；集成验收后由技术负责人将 `develop` 合入 `main`。
-
-| 分支 | 用途 | 撰写指导 |
-| --- | --- | --- |
-| main | 已验收基线 | [主线指导](docs/branches/main.md) |
-| develop | 集成及联调 | [集成指导](docs/branches/develop.md) |
-| feat/art-design | 美术规范和素材 | [美术指导](docs/branches/art.md) |
-| content/activity-data | 活动内容、证据、核验 | [内容指导](docs/branches/content.md) |
-| docs/product-spec | 产品规则、需求、验收 | [产品指导](docs/branches/product.md) |
-| feat/frontend | 前端、任务、地图、存储 | [前端指导](docs/branches/frontend.md) |
-
-分支是完整仓库的不同版本，不是六个文件夹；切换分支后，各目录指导仍可阅读。四个角色分支适合首轮任务，后续每项任务从最新 develop 创建短期分支，避免长期分支积累冲突。
-
-## 目录
-
-- `docs/`：角色指导、设计交付、数据字典、产品规则、开发架构与验收。
-- `content/`：内部策划数据、20 条候选、五条脚本、核验记录；不直接打包到用户端。
-- `templates/`：活动、素材、需求、核验和测试记录的填写模板。
-- `public/assets/`：仅放已批准可使用的用户端素材；各子目录附说明。
-- `src/`：组件/功能/数据/类型/服务/存储/样式分层；各目录说明职责和写法。
-- `scripts/validate_content.py`：标准库内容检查，可直接运行。
-- `.github/`：PR 及 Issue 模板、内容校验工作流。
-
-## 当前产品约定及边界
-
-最新修订写明候选池 20 条（15 Experience + 5 Quest），首批详情样例为四条 Experience 与一条选择题 Quest。Experience 自主确认，不强制清单；按类型首次发放 15/30 XP，取消难度字段。采用复古 RPG、羊皮纸、紫金边框与旅行手账视觉。五大街区、六主题，主题供检索，不显示在新版详情信息区。
-
-AI 推荐比例、重复奖励、收藏移除等尚有文档冲突，见决策清单；V0 先留规则推荐接口，未接模型、账号或云同步。地图需要真实已核验坐标和服务授权，不能把装饰图当导航。
-
-## 本地检查
+需要 Node **24.13+（24.x）**。无需额外安装 SQLite 或申请 AI 密钥。
 
 ```sh
-python3 scripts/validate_content.py
+npm ci
+npm run dev
 ```
 
-前端初始化步骤见 `docs/engineering/setup.md`。当前未生成 package.json，不要把尚未初始化的项目描述为可运行 React 应用。不要直接执行其他目录的旧 demo 脚本替代开发。
+打开 Vite 输出的本地地址（默认 http://127.0.0.1:5173）。前端代理 `/api` 到本机 3001。配置可复制 `.env.example` 到 `.env`，切勿提交真实环境文件。
 
-所有候选保持 `Pending Verification`。样例中的店名、地址、脚本来自提供文档，未在本仓库创建时复核；无价格、时间、坐标时填 UNKNOWN，禁止默认为 Free。私有仓库不等于素材已获得使用许可。
+生产构建与本地完整运行：
+
+```sh
+npm test
+npm run build
+npm start
+```
+
+打开 http://127.0.0.1:3001。Express 同时提供 dist 与 API；默认数据库 `.data/whereto.sqlite`，重启后保留。`npm run db:seed` 可初始化种子，不覆盖现有数据。
+
+## 已实现
+
+- 游客会话、三种预设角色的随机/手动选择与昵称；无正式注册、跨设备恢复。
+- 手绘地图大厅、五区交互标记、缩放/重置、街区活动入口与当前任务入口。角色标记为上次探索街区，非 GPS。
+- 15 Experience + 5 Quest；主题/词、街区及费用规则推荐；无匹配回退；无实时 AI。
+- URL导航恢复：刷新保留页面、搜索条件与活动详情；支持浏览器前进/后退和新游客建档后的原链接恢复。
+- 单任务锁；Start / Pause / Resume / Abandon；四道简答题、一组三选一单选题；最多三级免费提示，后端判题。
+- Experience 首次15 XP、Quest首次30 XP；跨日重复3/6 XP，每日重复总上限10（剩余额度截断）；同活动每天最多一次有分奖励。
+- 后端事务和 runId 幂等；主题/街区徽章、里程碑、等级、边框/徽记外观原型。
+- 私人手账与可编辑笔记、收藏、二次确认 Reset Progress。
+- SQLite 档案、活动版本表、历史快照及独立奖励账本；Cookie 权属校验、同源写入与基础请求限流。
+
+## 演示与正式发布
+
+20 条活动均为 **Pending Verification 演示候选**。演示环境种子的可见性为 Active，独立保留 verification 字段；这不代表现场、费用或图片许可核验完成。`DEMO_MODE=false` 时当前未核验活动不会公开或接取。
+
+原型换装只展示边框与徽记，不包含六套完整服装素材。定位、AI 补充推荐、照片上传和社交分享不在本次版本范围。原有静态 Sites 演示网址不会自动成为 Express + SQLite 服务；本次交付以 GitHub 可运行代码为准。
+
+## 部署
+
+后端需要 Node 进程和持久化磁盘；不能只上传 dist。生产在 HTTPS 反向代理后运行，设置 `NODE_ENV=production COOKIE_SECURE=true HOST=0.0.0.0 DB_PATH=/data/whereto.sqlite`，持久挂载数据库目录并定期备份（运行中使用 SQLite backup API，不直接只复制主文件）。不要在多个无共享数据的实例各建一份本地库。
+
+提供 Dockerfile；本地 HTTP 容器试玩：
+
+```sh
+docker build -t whereto .
+docker run --rm -p 3001:3001 -e COOKIE_SECURE=false -v whereto-data:/data whereto
+```
+
+生产 HTTPS 必须使用默认 Secure Cookie。Docker 配置已提供，当前环境未进行容器构建验证。
+
+## 结构与协作
+
+- `client/`：当前 React 应用，每个新模块目录附开发指导。
+- `server/`：接口、SQLite、判题、推荐与奖励。
+- `server/data/`：原型与企划来源数据；`public/assets/atlas/`：提取素材。
+- `tests/server/`：真实 SQLite 和 HTTP 自动化测试。
+- `REQUIREMENTS.md`：本次实施口径；`docs/engineering/API.md`：接口约定。
+- `src/` 和原有 `tests/*.test.mjs`：保留上一版五条原型及回归测试；不作为当前页面入口。
+
+原有角色分支和目录指导保持；本次工作在 `feat/atlas-fullstack`，以 PR 审阅后合入 develop。原始企划中的旧口径不覆盖本次 REQUIREMENTS。
