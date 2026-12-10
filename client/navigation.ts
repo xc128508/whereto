@@ -2,6 +2,12 @@
  * guest credentials, answers, notes and completion requests never enter history. */
 export const pages=['entry','atlas','modes','discover','recommendations','collection','journal','profile','badges'] as const;
 export type Page=typeof pages[number];
+let navigationSequence=0;
+// History keys are local UI identifiers, not credentials. Public HTTP pages do
+// not expose crypto.randomUUID(), so navigation must not depend on that API.
+export function createNavigationKey():string {
+ return 'nav-'+Date.now().toString(36)+'-'+(++navigationSequence).toString(36);
+}
 export interface Route {
  page:Page; district:string; filter:string; mode:'discover'|'explore'; query:string;
  cost:string; source:'browse'|'match'; activity:string|null; zoom:number; next:string;

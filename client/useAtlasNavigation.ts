@@ -1,8 +1,8 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
-import {formatRoute,parseRoute,type Route} from './navigation';
+import {createNavigationKey,formatRoute,parseRoute,type Route} from './navigation';
 interface EntryState {key:string;parent?:string;scroll:number[]}
 const entryState=():EntryState|undefined=>history.state?.wheretoNavigation;
-const currentState=(extra:Partial<EntryState>={})=>({...history.state,wheretoNavigation:{key:entryState()?.key||crypto.randomUUID(),scroll:entryState()?.scroll||[0,0],...extra}});
+const currentState=(extra:Partial<EntryState>={})=>({...history.state,wheretoNavigation:{key:entryState()?.key||createNavigationKey(),scroll:entryState()?.scroll||[0,0],...extra}});
 export function useAtlasNavigation(){
  const [route,setRoute]=useState(()=>parseRoute(location.hash));
  const routeRef=useRef(route);routeRef.current=route;
@@ -17,7 +17,7 @@ export function useAtlasNavigation(){
   const replace=options.replace||!!previous.activity&&!!next.activity;
   const parent=next.activity?(previous.activity?entryState()?.parent:location.hash):undefined;
   const target=keepsPage?scroll:[0,0];
-  history[replace?'replaceState':'pushState'](currentState({key:replace?entryState()!.key:crypto.randomUUID(),parent,scroll:target}),'',hash);
+  history[replace?'replaceState':'pushState'](currentState({key:replace?entryState()!.key:createNavigationKey(),parent,scroll:target}),'',hash);
   routeRef.current=next;scrollTarget.current=target;setRoute(next);
  },[]);
  const dismissActivity=useCallback(()=>{

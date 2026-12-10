@@ -1,6 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parseRoute,formatRoute,normalizeRoute,guestEntryRoute,routeAfterEntry,recommendationKey} from '../client/navigation.ts';
+import {createNavigationKey,parseRoute,formatRoute,normalizeRoute,guestEntryRoute,routeAfterEntry,recommendationKey} from '../client/navigation.ts';
+
+test('public HTTP navigation works without crypto and rapid history entries keep distinct keys',t=>{
+ const descriptor=Object.getOwnPropertyDescriptor(globalThis,'crypto');
+ Object.defineProperty(globalThis,'crypto',{configurable:true,value:undefined});
+ t.after(()=>{if(descriptor)Object.defineProperty(globalThis,'crypto',descriptor);else delete globalThis.crypto;});
+ t.mock.method(Date,'now',()=>1700000000000);
+ const keys=Array.from({length:1000},()=>createNavigationKey());
+ assert.equal(new Set(keys).size,1000);
+ assert.ok(keys.every(key=>typeof key==='string'&&key.length>0));
+});
 
 test('a bookmarked recommendation restores mode, scope, query, cost, map and activity without stored results',()=>{
  const wanted=normalizeRoute({page:'recommendations',mode:'explore',filter:'civic',district:'sentosa',query:'history & art / 历史? #1 + tea',cost:'Free',source:'match',activity:'CD-004',zoom:1.2});
